@@ -7,6 +7,11 @@ All notable user-facing changes, newest first. Categories:
 **Removed** (things taken out),
 **Info** (notes worth knowing).
 
+## 2026-11-28
+
+### Added
+- **Help**: the launcher can now show a short overview of its start options.
+
 ## 2026-10-29
 
 ### Fixed

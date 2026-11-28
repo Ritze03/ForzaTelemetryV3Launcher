@@ -633,6 +633,26 @@ fn run_last_config() -> Result<(), String> {
 }
 
 fn main() -> eframe::Result<()> {
+    if std::env::args().any(|a| a == "--help" || a == "-h") {
+        // ponytail: Windows release builds have no console (windows_subsystem), so this
+        // prints nothing there; AttachConsole if Windows users need it.
+        println!(
+            "ForzaTelemetryV3 Launcher {}\n\n\
+             Usage: {} [OPTIONS]\n\n\
+             Options:\n  \
+               --last-config  Update, build and launch the last selected branch + run type, no window\n  \
+               -h, --help     Show this help\n\n\
+             Without options, a window opens to pick the branch and run type.\n\n\
+             Files:\n  \
+               {}  last branch + run type\n  \
+               {}  build & run output",
+            env!("CARGO_PKG_VERSION"),
+            env!("CARGO_PKG_NAME"),
+            config_path().display(),
+            log_path().display(),
+        );
+        return Ok(());
+    }
     if std::env::args().any(|a| a == "--last-config") {
         if let Err(e) = run_last_config() {
             eprintln!("{e}");

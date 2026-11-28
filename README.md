@@ -63,6 +63,8 @@ copy and downloads a fresh one. It's safe: nothing of yours lives there.
 Run the launcher with `--last-config` to update, build, and launch your last selection with
 no window — handy for a desktop shortcut once you've settled on a branch and run type.
 
+`--help` lists the available options.
+
 ## Where things live
 
 Everything is kept under the OS data dir (`~/.local/share/ForzaTelemetryV3Launcher` on Linux,
